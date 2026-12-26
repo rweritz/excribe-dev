@@ -1,0 +1,495 @@
+.Bridge {
+  --aqua: #81eaff;
+  --screen: #041829;
+  --edge: #386781;
+  padding: 0;
+  height: max(100svh, 740px);
+  background: #020713;
+}
+.Bridge header,
+.Bridge footer {
+  position: absolute;
+  inset: 0 4% auto;
+  z-index: 3;
+  height: 9%;
+  min-height: 0;
+  padding: 0;
+  flex-wrap: nowrap;
+  color: #effaff;
+}
+.Bridge footer {
+  top: auto;
+  bottom: 0;
+  height: 10%;
+}
+.Bridge footer > button,
+.Bridge .switch a {
+  color: #c3dfef;
+}
+.Bridge .switch {
+  top: auto;
+  background: #061322;
+  border-color: #416285;
+}
+.Bridge .switch a[aria-current] {
+  background: #164562;
+  color: white;
+}
+.Bridge .switch svg,
+.Bridge .brand span,
+.Bridge .brand svg {
+  color: var(--aqua);
+}
+.Bridge .theme {
+  background: #051325;
+  border-color: #4c6984;
+}
+.ship-title,
+.cockpit {
+  font:
+    13px "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.ship-title {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  color: var(--aqua);
+  white-space: nowrap;
+  letter-spacing: 4px;
+}
+.Bridge .stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.cockpit {
+  height: 100%;
+  isolation: isolate;
+  color: #e3f7ff;
+}
+.viewport {
+  position: absolute;
+  inset: 6% 0 25%;
+  overflow: hidden;
+  background:
+    url(/dust.webp) center/cover,
+    radial-gradient(ellipse at 42% 33%, #203f86, transparent 58%),
+    linear-gradient(145deg, #00030c 30%, #210f42);
+}
+.Bridge.light {
+  --screen: #e4f6ff;
+  --edge: #649ec0;
+}
+.light .viewport {
+  background:
+    url(/dust.webp) center/cover,
+    linear-gradient(135deg, #588aca, #b4ceff 55%, #8783da);
+}
+.light .canopy {
+  filter: brightness(1.7) saturate(0.7);
+}
+.viewport canvas {
+  animation: none;
+  filter: none;
+  z-index: 0;
+}
+.canopy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.body {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(22vw, 34vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition:
+    scale 0.85s,
+    left 0.85s,
+    top 0.85s,
+    z-index 0.7s;
+  isolation: isolate;
+}
+.body:hover {
+  transform: none;
+}
+.sphere {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+.body .planet {
+  box-shadow:
+    0 0 55px color-mix(in srgb, var(--glow) 45%, transparent),
+    -4px -6px 15px -6px var(--glow);
+}
+.body.slot-0 {
+  z-index: 1;
+}
+.body.slot-1 {
+  left: 77%;
+  top: 55%;
+  scale: 0.39;
+}
+.body.slot-2 {
+  left: 24%;
+  top: 38%;
+  scale: 0.34;
+}
+.tag {
+  position: absolute;
+  top: 107%;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 2px;
+  font-size: 13px;
+  border: 1px solid var(--glow);
+  background: #041127db;
+  padding: 7px 15px;
+  transform-origin: top;
+  transition: scale 0.85s;
+}
+.slot-1 .tag {
+  scale: 2.4;
+}
+.slot-2 .tag {
+  scale: 2.7;
+}
+.body:hover .tag,
+.body:focus-visible .tag {
+  color: #021021;
+  background: var(--glow);
+}
+.body:before,
+.body:after {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  border: 2px solid #aff6ff96;
+  clip-path: polygon(
+    0 0,
+    14% 0,
+    14% 14%,
+    0 14%,
+    0 86%,
+    14% 86%,
+    14% 100%,
+    0 100%
+  );
+}
+.body:after {
+  transform: rotate(180deg);
+}
+.hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  top: 14.5%;
+  left: 50%;
+  translate: -50%;
+  width: min(33%, 410px);
+  font-size: 11px;
+  color: #c6efff;
+  text-shadow: 0 1px 3px #010817;
+}
+.hud svg {
+  transform: rotate(-45deg);
+}
+.instruments {
+  position: absolute;
+  inset: 65% 3% 11%;
+  display: grid;
+  grid-template-columns: 1fr 1.14fr 1fr;
+  align-items: center;
+  gap: 4%;
+  perspective: 1050px;
+}
+.instrument,
+.helm {
+  background:
+    linear-gradient(#64c8ff12 1px, transparent 1px) 0 0/100% 4px,
+    var(--screen);
+  border: 2px solid var(--edge);
+  outline: 6px solid #010913;
+  box-shadow:
+    0 0 0 8px #466381,
+    0 12px 30px #000b,
+    inset 0 0 35px #0e8dff29;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.light :is(.helm, .instrument) {
+  color: #052039;
+  --aqua: #005472;
+}
+.instruments small {
+  color: var(--aqua);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(10px, 0.87vw, 14px);
+}
+.instrument {
+  height: 70%;
+  margin-top: 5%;
+  gap: 8%;
+  font-size: clamp(13px, 1.15vw, 19px);
+}
+.instrument strong {
+  display: block;
+  margin: 10px 0;
+}
+.scanner {
+  transform: rotateY(18deg) rotateZ(5deg);
+}
+.radar {
+  width: min(8vw, 13vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--aqua);
+  background:
+    repeating-radial-gradient(transparent 0 20%, var(--edge) 21% 22%),
+    linear-gradient(transparent 49%, var(--edge) 50%, transparent 51%),
+    linear-gradient(90deg, transparent 49%, var(--edge) 50%, transparent 51%);
+  position: relative;
+}
+.radar:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(transparent 70%, #57ffed99);
+  border-radius: 50%;
+  animation: sweep 5s linear infinite;
+}
+.radar i {
+  position: absolute;
+  left: 65%;
+  top: 33%;
+  background: #ffb767;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow:
+    -2vw 1vw var(--aqua),
+    0 2vw var(--aqua);
+}
+@keyframes sweep {
+  to {
+    rotate: 1turn;
+  }
+}
+.drive {
+  transform: rotateY(-18deg) rotateZ(-5deg);
+  flex-direction: column;
+  gap: 12px;
+}
+.drive strong {
+  margin: 0;
+}
+.power {
+  width: 72%;
+  height: 21%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4%, var(--screen) 4% 5%),
+    linear-gradient(90deg, var(--aqua) 84%, #ffb468 84%);
+}
+.helm {
+  height: 97%;
+  flex-direction: column;
+  justify-content: space-evenly;
+  position: relative;
+}
+.course {
+  display: flex;
+  width: 86%;
+  justify-content: space-between;
+  align-items: center;
+}
+.course button {
+  color: var(--aqua);
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+}
+.course button:hover {
+  background: #438eb955;
+}
+.course h2 {
+  font:
+    650 clamp(25px, 2.4vw, 48px) "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.engage {
+  background: linear-gradient(#a6f6ff, #54ccee);
+  color: #001524;
+  min-height: 42px;
+  height: 25%;
+  width: 86%;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px #42c7ff52;
+  clip-path: polygon(0 0, 96% 0, 100% 30%, 100% 100%, 4% 100%, 0 70%);
+}
+.engage:hover {
+  background: #fff;
+  color: #041323;
+}
+.jumping .slot-0 {
+  animation: arrival 1.46s both;
+}
+.jumping .tag,
+.jumping .body:before,
+.jumping .body:after {
+  opacity: 0;
+}
+.jumping .body:not(.slot-0) {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.jumping .power {
+  animation: pulse 0.2s infinite alternate;
+}
+@keyframes arrival {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 0.68;
+  }
+  95%,
+  100% {
+    scale: 5;
+  }
+}
+.paused .radar:before,
+.paused .sphere {
+  animation-play-state: paused;
+}
+.paused :is(.body, .tag) {
+  transition: none;
+  animation: none;
+}
+@media (max-width: 950px) {
+  .instrument {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .instrument small {
+    letter-spacing: 0;
+  }
+  .scanner {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .scanner small {
+    display: none;
+  }
+  .scanner strong {
+    margin: 0;
+  }
+  .course h2 {
+    font-size: 22px;
+  }
+  .helm small {
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 850px) {
+  .Bridge {
+    height: max(100svh, 720px);
+  }
+  .Bridge header {
+    height: 7%;
+  }
+  .ship-title {
+    font-size: 10px;
+    letter-spacing: 1px;
+    left: auto;
+    right: 52px;
+    translate: none;
+  }
+  .Bridge .brand {
+    font-size: 16px;
+  }
+  .Bridge .brand svg {
+    width: 22px;
+    margin-right: 5px;
+  }
+  .canopy {
+    width: 125%;
+    left: -12.5%;
+  }
+  .hud {
+    width: 63%;
+    font-size: 9px;
+    top: 15%;
+  }
+  .viewport {
+    bottom: 32%;
+  }
+  .body {
+    width: min(40vw, 25svh);
+    top: 51%;
+    max-width: 230px;
+  }
+  .body.slot-1 {
+    top: 76%;
+    left: 85%;
+  }
+  .body.slot-2 {
+    top: 25%;
+    left: 15%;
+  }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+  }
+  .instrument {
+    display: none;
+  }
+  .instruments {
+    display: flex;
+    justify-content: center;
+    inset: 65% 4% 15%;
+  }
+  .helm {
+    width: min(94%, 400px);
+  }
+  .Bridge footer {
+    height: 13%;
+    align-items: flex-end;
+    padding-bottom: 15px;
+  }
+  .Bridge .switch {
+    top: 0;
+  }
+  .Bridge .switch a {
+    padding: 10px 11px;
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cockpit *,
+  .radar:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

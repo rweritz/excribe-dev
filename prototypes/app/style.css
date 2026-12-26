@@ -1,84 +1,4 @@
-* {
-  box-sizing: border-box;
-}
-body,
-h1,
-h2,
-p {
-  margin: 0;
-}
-body {
-  font-family: "Space Grotesk Variable", sans-serif;
-}
-button,
-a,
-input {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  text-decoration: none;
-  padding: 0;
-}
-button,
-a,
-.row,
-.handle,
-.actions,
-form,
-footer,
-header,
-nav,
-.switch,
-.commands,
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-button,
-a {
-  cursor: pointer;
-  transition: 0.24s;
-  justify-content: center;
-}
-button:hover,
-a:hover {
-  color: var(--blue);
-  transform: translateY(-2px);
-}
-svg {
-  width: 19px;
-  height: 19px;
-  flex: none;
-}
-main {
-  --bg: #030612;
-  --panel: #0d1426;
-  --ink: #f8faff;
-  --blue: #8ebeff;
-  --line: #b6caff38;
-  --soft: #bac6df;
-  --glass: #0e172c99;
-  color: var(--ink);
-  background: var(--bg);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 0 6vw;
-}
-.light {
-  --bg: #e6efff;
-  --panel: #fff;
-  --ink: #101d39;
-  --blue: #2754bb;
-  --line: #344f8a40;
-  --soft: #394967;
-  --glass: #ffffff99;
-}
+/* Universe artwork and orbital motion */
 .Universe:before,
 canvas,
 .meteor,
@@ -114,10 +34,11 @@ canvas {
   animation: shoot 8s linear infinite;
 }
 .scene {
-  width: min(36vw, 57vh);
-  aspect-ratio: 1;
+  z-index: 1;
+  width: min(31vw, 49vh);
   left: 72%;
-  top: 49%;
+  top: 48%;
+  aspect-ratio: 1;
   transform: translate(
     calc(-50% + var(--dx, 0px)),
     calc(-50% + var(--dy, 0px))
@@ -151,12 +72,6 @@ canvas {
 }
 .front {
   clip-path: inset(50% 0 0);
-}
-.scene {
-  z-index: 1;
-  width: min(31vw, 49vh);
-  left: 72%;
-  top: 48%;
 }
 .world {
   position: absolute;
@@ -197,8 +112,7 @@ canvas {
   background-image: url(/ice.webp);
   box-shadow: 0 0 70px #47fff75c;
 }
-.world span,
-.orbit-controls button {
+.world span {
   border: 1px solid #ffffff55;
   border-radius: 40px;
   background: #060b2099;
@@ -207,8 +121,6 @@ canvas {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.world span {
   position: absolute;
   gap: 8px;
   top: 61%;
@@ -229,30 +141,9 @@ canvas {
   color: var(--ink);
   border-color: var(--line);
 }
-.world:is(:hover, :focus-visible) span,
-.orbit-controls button:hover {
-  background: #3869ed;
+.world:is(:hover, :focus-visible) span {
+  background: var(--color-action);
   color: white;
-}
-.orbit-controls {
-  pointer-events: auto;
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  justify-content: center;
-  top: 111%;
-  width: 100%;
-  font:
-    13px "IBM Plex Mono",
-    monospace;
-}
-.orbit-controls button {
-  width: 38px;
-  height: 38px;
-  background: var(--glass);
-  color: var(--ink);
-  border-color: var(--line);
 }
 .paused :is(.world, .world span, .scene) {
   transition: none;
@@ -293,171 +184,13 @@ canvas {
 .paused :is(canvas, .meteor, .float) {
   animation-play-state: paused;
 }
-header,
-footer,
-.row {
-  justify-content: space-between;
-}
-header {
-  height: 104px;
-}
-.brand {
-  font-weight: 700;
-  letter-spacing: -1px;
-  font-size: 23px;
-  gap: 0;
-}
-.brand svg {
-  height: 32px;
-  width: 32px;
-  margin-right: 10px;
-  color: var(--blue);
-}
-.brand span,
-.log,
-small {
-  color: var(--blue);
-}
-nav {
-  gap: 36px;
-  margin-left: auto;
-  margin-right: 34px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--soft);
-}
-nav button:first-child {
-  color: var(--ink);
-  position: relative;
-}
-nav button:first-child:after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--blue);
-}
-.theme,
-.actions button,
-.switch,
-.commands button {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 50px;
-  backdrop-filter: blur(16px);
-}
-.theme {
-  width: 42px;
-  height: 42px;
-}
 .stage {
-  display: grid;
-  align-items: center;
-  flex: 1;
   animation: enter 0.6s both;
 }
-.hero {
-  padding: 42px 0 50px 3.5vw;
-}
-.handle,
-small,
-.console,
-footer > button {
-  font-family: "IBM Plex Mono", monospace;
-}
-.handle {
-  font-size: 15px;
-  color: var(--blue);
-  gap: 14px;
-}
-.handle img {
-  width: 42px;
-  height: 42px;
-  border-radius: 100%;
-  border: 2px solid #93bcff;
-}
-.hero h1 {
-  font-size: clamp(72px, min(8.4vw, 14vh), 142px);
-  letter-spacing: -0.075em;
-  line-height: 0.98;
-  margin: 24px 0;
-}
-.hero h1 span {
-  background: linear-gradient(110deg, #83d4ff, #719bff 54%, #b094ff);
+.hero-name {
+  background-image: var(--title-gradient);
   background-clip: text;
   color: transparent;
-}
-.light h1 span {
-  background-image: linear-gradient(110deg, #1661b0, #6852cc);
-}
-p {
-  font-size: clamp(17px, 1.35vw, 22px);
-  line-height: 1.6;
-  color: var(--soft);
-}
-.actions {
-  margin-top: 34px;
-  gap: 15px;
-}
-.actions button {
-  height: 53px;
-  padding: 0 25px;
-  font-weight: 600;
-}
-.actions button:first-child {
-  background: #3869ed;
-  color: white;
-  box-shadow: 0 6px 26px #3266f538;
-  border-color: #789aff;
-}
-.actions button:hover {
-  background: #5887ff;
-  color: white;
-}
-footer {
-  padding: 28px 0 35px;
-  position: relative;
-  min-height: 120px;
-}
-footer > button {
-  font-size: 12px;
-  color: var(--soft);
-}
-.switch {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 6px;
-  gap: 2px;
-  background: var(--glass);
-}
-.switch a {
-  font-size: 14px;
-  font-weight: 550;
-  padding: 12px 20px;
-  border-radius: 28px;
-  color: var(--soft);
-}
-.switch a[aria-current],
-.switch a:hover,
-.commands button:hover {
-  background: #5889ff33;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px #93b7ff35;
-}
-.switch [aria-current] svg {
-  color: var(--blue);
-}
-dialog {
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  width: min(750px, 94vw);
-  max-height: 80svh;
-  padding: 0;
 }
 dialog[open] {
   animation: enter 0.3s;
@@ -466,255 +199,7 @@ dialog::backdrop {
   background: #01051abc;
   backdrop-filter: blur(10px);
 }
-article {
-  padding: 32px;
-  overflow-wrap: anywhere;
-}
-article .row {
-  margin-bottom: 20px;
-  text-transform: capitalize;
-}
-article > a,
-article > button {
-  width: 100%;
-  padding: 22px 0;
-  text-align: left;
-  justify-content: space-between;
-  border-top: 1px solid var(--line);
-}
-article h3 {
-  margin: 8px 0;
-  font-size: 1.35em;
-}
-article p {
-  margin: 20px 0;
-  font-size: 16px;
-}
-article pre {
-  padding: 16px;
-  background: var(--bg);
-  overflow: auto;
-}
-article p a {
-  display: inline;
-  color: var(--blue);
-}
-.Terminal {
-  --ink: #b6ffbc;
-  --blue: #69ff87;
-  --soft: #89dca0;
-  --panel: #03140d;
-  --line: #3fd37366;
-  --glass: #041f12;
-  --bg: #010906;
-  font-family: "IBM Plex Mono", monospace;
-  background: radial-gradient(ellipse at center, var(--glass), var(--bg) 75%);
-}
-.Terminal.light {
-  --ink: #0a3719;
-  --blue: #005428;
-  --soft: #245333;
-  --panel: #cff1c2;
-  --line: #27764280;
-  --glass: #bde2af;
-  --bg: #e3f3d9;
-}
-.Terminal:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 18px 18px;
-  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
-}
-.Terminal :is(.theme, .switch, .switch a, .commands button, dialog) {
-  border-radius: 2px;
-}
-.Terminal .switch a:is([aria-current], :hover),
-.commands button:hover {
-  background: var(--line);
-  color: var(--ink);
-}
-.console {
-  width: min(910px, 88vw);
-  margin: auto;
-  position: relative;
-  background: radial-gradient(ellipse at center, var(--glass), var(--panel));
-  color: var(--blue);
-  text-shadow: 0 0 9px #57ff805c;
-  box-shadow:
-    0 0 65px #28ea6f17,
-    inset 0 0 35px #001c0b55;
-  outline: 1px solid var(--line);
-  outline-offset: 7px;
-  border: 1px solid var(--blue);
-  border-radius: 5px;
-  overflow: hidden;
-}
-.console:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(transparent 0 2px, #00140830 2px 3px);
-}
-.bar {
-  background: var(--blue);
-  color: var(--panel);
-  justify-content: space-between;
-  font-size: 14px;
-  letter-spacing: 1px;
-  padding: 8px 18px;
-  font-weight: bold;
-}
-.log {
-  height: clamp(355px, 46vh, 540px);
-  padding: clamp(20px, 3vw, 40px);
-  overflow: auto;
-  scrollbar-color: var(--blue) var(--panel);
-  overflow-wrap: anywhere;
-}
-.boot {
-  color: var(--soft);
-  margin-bottom: 18px;
-  font-size: 13px;
-}
-.log h1 svg {
-  display: block;
-  width: min(430px, 95%);
-  height: auto;
-  margin: 22px 0 8px;
-  fill: currentColor;
-  filter: drop-shadow(3px 4px var(--line)) drop-shadow(0 0 9px #69ff8738);
-}
-.log p {
-  margin: 8px 0;
-  font-size: 15px;
-}
-.log strong {
-  color: var(--blue);
-}
-form {
-  position: relative;
-  color: var(--blue);
-  margin-top: 22px;
-  font-size: 16px;
-}
-input {
-  flex: 1;
-  outline: none;
-  min-width: 0;
-}
-.cursor {
-  background: var(--blue);
-  width: 10px;
-  height: 19px;
-  animation: blink 1.1s steps(1) infinite;
-  box-shadow: 0 0 8px var(--line);
-  margin-right: -20px;
-  pointer-events: none;
-}
-form:has(.cursor) input {
-  caret-color: transparent;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-.commands {
-  padding: 18px 4%;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  border-top: 1px dashed var(--line);
-}
-.commands button {
-  padding: 8px 2px;
-  font-size: 14px;
-  gap: 8px;
-}
-.commands b {
-  background: var(--blue);
-  color: var(--panel);
-  font-size: 12px;
-  padding: 1px 3px;
-}
-@media (max-width: 850px) {
-  .commands {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .log {
-    font-size: 14px;
-    height: 380px;
-  }
-  .bar {
-    letter-spacing: 0;
-    font-size: 12px;
-    padding: 8px;
-  }
-  .log p,
-  .boot {
-    font-size: 13px;
-  }
-  .commands button {
-    font-size: 12px;
-    gap: 4px;
-  }
-  .Terminal .switch a {
-    padding: 10px 8px;
-  }
-}
-@media (max-width: 850px) {
-  main {
-    padding: 0 5vw;
-  }
-  header {
-    height: 80px;
-  }
-  nav {
-    gap: 16px;
-    margin-right: 10px;
-  }
-  .hero {
-    padding-left: 0;
-  }
-  .hero p {
-    max-width: 44vw;
-  }
-  .actions button {
-    padding: 0 16px;
-  }
-  footer {
-    align-items: flex-end;
-    min-height: 155px;
-    padding-bottom: 24px;
-  }
-  .switch {
-    top: 25px;
-  }
-}
 @media (max-width: 680px) {
-  header {
-    flex-wrap: wrap;
-    height: 105px;
-    padding-top: 12px;
-  }
-  nav {
-    order: 3;
-    justify-content: space-around;
-    width: 100%;
-    margin: 0;
-    font-size: 14px;
-  }
-  .brand {
-    font-size: 21px;
-  }
-  .theme {
-    width: 37px;
-    height: 37px;
-  }
   .scene {
     width: min(47vw, 220px);
     left: 50%;
@@ -734,75 +219,6 @@ form:has(.cursor) input {
   .slot2 {
     translate: 69% 25%;
   }
-  .orbit-controls {
-    top: 105%;
-  }
-  .hero {
-    text-align: center;
-    padding: calc(116px + min(57vw, 260px)) 0 0;
-  }
-  .hero h1 {
-    font-size: clamp(54px, 14vw, 76px);
-    margin: 14px auto;
-  }
-  .hero p {
-    font-size: 15px;
-    max-width: none;
-  }
-  .handle,
-  .actions {
-    justify-content: center;
-  }
-  .handle img {
-    width: 32px;
-    height: 32px;
-  }
-  .handle {
-    font-size: 13px;
-  }
-  .actions {
-    margin-top: 20px;
-    gap: 8px;
-  }
-  .actions button {
-    height: 46px;
-    font-size: 14px;
-    padding: 0 14px;
-  }
-  .switch a {
-    padding: 10px 12px;
-    font-size: 13px;
-    gap: 6px;
-  }
-  .switch svg {
-    width: 16px;
-  }
-  .console {
-    margin-top: 28px;
-  }
-  article {
-    padding: 20px;
-  }
-  article img {
-    width: 75px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-@media (max-width: 680px) {
-  .Terminal .switch {
-    position: fixed;
-    top: auto;
-    bottom: 16px;
-    background: var(--panel);
-  }
-  .Terminal footer {
-    min-height: 100px;
-  }
 }
 .world:focus-visible {
   outline: none;
@@ -811,19 +227,74 @@ form:has(.cursor) input {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-.globe {
-  display: none;
+
+/* Terminal glow, scan lines and blinking cursor */
+.Terminal {
+  background: radial-gradient(
+    ellipse at center,
+    var(--glass),
+    var(--surface) 75%
+  );
 }
-@media (min-width: 930px) {
-  .globe {
-    display: block;
-    float: right;
-    margin: 14px 0 0;
-    line-height: 1;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 8px;
-    transform: rotate(12deg);
-    opacity: 0.85;
-    user-select: none;
+.Terminal:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+}
+.console {
+  background: radial-gradient(ellipse at center, var(--glass), var(--panel));
+  text-shadow: 0 0 9px #57ff805c;
+  box-shadow:
+    0 0 65px #28ea6f17,
+    inset 0 0 35px #001c0b55;
+  outline: 1px solid var(--line);
+  outline-offset: 7px;
+}
+.console:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, #00140830 2px 3px);
+}
+.log {
+  scrollbar-color: var(--accent) var(--panel);
+}
+.log h1 svg {
+  display: block;
+  width: min(430px, 95%);
+  height: auto;
+  margin: 22px 0 8px;
+  fill: currentColor;
+  filter: drop-shadow(3px 4px var(--line)) drop-shadow(0 0 9px #69ff8738);
+}
+.cursor {
+  background: var(--accent);
+  width: 10px;
+  height: 19px;
+  animation: blink 1.1s steps(1) infinite;
+  box-shadow: 0 0 8px var(--line);
+  margin-right: -20px;
+  pointer-events: none;
+}
+form:has(.cursor) input {
+  caret-color: transparent;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

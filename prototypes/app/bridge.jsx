@@ -190,7 +190,10 @@ export default function Bridge({ open, paused }) {
   }
   return (
     <section
-      className={"cockpit" + (flight ? " jumping" : "")}
+      className={
+        "cockpit isolate h-full font-mono text-[13px] tracking-[2px] text-instrument uppercase" +
+        (flight ? " jumping" : "")
+      }
       aria-label="Flight controls"
     >
       <div className="viewport">
@@ -221,15 +224,15 @@ export default function Bridge({ open, paused }) {
         })}
       </div>
       <Canopy />
-      <div className="hud">
+      <div className="hud absolute top-[14.5%] left-1/2 flex w-[min(33%,410px)] -translate-x-1/2 items-center justify-between text-[11px] text-[#c6efff] tablet:top-[15%] tablet:w-[63%] tablet:text-[9px]">
         <span>− 30</span>
         <span>− 15</span>
         <Navigation />
         <span>+ 15</span>
         <span>+ 30</span>
       </div>
-      <div className="instruments">
-        <div className="instrument scanner">
+      <div className="instruments absolute inset-x-[3%] top-[65%] bottom-[11%] grid grid-cols-[1fr_1.14fr_1fr] items-center gap-[4%] text-instrument tablet:inset-x-[4%] tablet:bottom-[15%] tablet:flex tablet:justify-center">
+        <div className="instrument scanner gap-[8%] compact:flex-col compact:gap-[5px] compact:[&>div>small]:hidden">
           <div className="radar">
             <i />
           </div>
@@ -237,25 +240,29 @@ export default function Bridge({ open, paused }) {
             <small>
               <Radio /> Long range
             </small>
-            <strong>03 targets</strong>
+            <strong className="my-2.5 block compact:my-0">03 targets</strong>
             <small>Sector 07</small>
           </div>
         </div>
-        <div className="helm">
-          <small aria-live="polite">
+        <div className="helm relative flex h-[97%] flex-col items-center justify-evenly rounded-[10px] border-2 border-edge tablet:w-[min(94%,400px)]">
+          <small className="compact:tracking-[1px]" aria-live="polite">
             {flight ? "Jump in progress" : "Set course"} &nbsp; / &nbsp;{" "}
             {course.distance} LY
           </small>
-          <div className="course">
+          <div className="flex w-[86%] items-center justify-between">
             <button
+              className="size-10.5 rounded-[5px] border border-edge text-aqua hover:bg-[#438eb955]"
               disabled={flight}
               aria-label="Previous course"
               onClick={() => set((index + 2) % 3)}
             >
               <ChevronLeft />
             </button>
-            <h2>{course.name}</h2>
+            <h2 className="font-sans text-[clamp(25px,2.4vw,48px)] font-[650] tracking-[-0.03em] compact:text-[22px]">
+              {course.name}
+            </h2>
             <button
+              className="size-10.5 rounded-[5px] border border-edge text-aqua hover:bg-[#438eb955]"
               disabled={flight}
               aria-label="Next course"
               onClick={() => set((index + 1) % 3)}
@@ -263,12 +270,16 @@ export default function Bridge({ open, paused }) {
               <ChevronRight />
             </button>
           </div>
-          <button className="engage" disabled={flight} onClick={jump}>
+          <button
+            className="engage h-1/4 min-h-[42px] w-[86%] font-bold tracking-[2px] text-[#001524] uppercase hover:text-[#041323]"
+            disabled={flight}
+            onClick={jump}
+          >
             <ChevronsUp />
             {flight ? "In transit" : "Jump to " + course.page}
           </button>
         </div>
-        <div className="instrument drive">
+        <div className="instrument drive flex-col gap-3">
           <small>
             <Activity /> Drive status
           </small>

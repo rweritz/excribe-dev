@@ -1,0 +1,85 @@
+@theme {
+  --font-sans: "Space Grotesk Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --color-action: #3869ed;
+  --color-action-hover: #5887ff;
+  --color-action-edge: #789aff;
+  --shadow-action: 0 6px 26px #3266f538;
+}
+
+/* Resolve colors on the element so mode and theme changes reach every utility. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-glass: var(--glass);
+  --color-selection: var(--selection);
+  --color-instrument: var(--instrument-ink);
+  --color-aqua: var(--aqua);
+  --color-edge: var(--edge);
+  --radius-control: var(--control-radius);
+  --radius-dialog: var(--dialog-radius);
+}
+
+:root {
+  --surface: #030612;
+  --panel: #0d1426;
+  --ink: #f8faff;
+  --accent: #8ebeff;
+  --line: #b6caff38;
+  --muted: #bac6df;
+  --glass: #0e172c99;
+  --selection: #5889ff33;
+  --control-radius: 50px;
+  --dialog-radius: 26px;
+  --title-gradient: linear-gradient(110deg, #83d4ff, #719bff 54%, #b094ff);
+}
+.light {
+  --surface: #e6efff;
+  --panel: #fff;
+  --ink: #101d39;
+  --accent: #2754bb;
+  --line: #344f8a40;
+  --muted: #394967;
+  --glass: #ffffff99;
+  --title-gradient: linear-gradient(110deg, #1661b0, #6852cc);
+}
+.Terminal {
+  --ink: #b6ffbc;
+  --accent: #69ff87;
+  --muted: #89dca0;
+  --panel: #03140d;
+  --line: #3fd37366;
+  --glass: #041f12;
+  --surface: #010906;
+  --selection: var(--line);
+  --control-radius: 2px;
+  --dialog-radius: 2px;
+}
+.Terminal.light {
+  --ink: #0a3719;
+  --accent: #005428;
+  --muted: #245333;
+  --panel: #cff1c2;
+  --line: #27764280;
+  --glass: #bde2af;
+  --surface: #e3f3d9;
+}
+.Bridge {
+  --selection: #164562;
+  --instrument-ink: #e3f7ff;
+  --aqua: #81eaff;
+  --screen: #041829;
+  --edge: #386781;
+}
+.Bridge.light {
+  --screen: #e4f6ff;
+  --edge: #649ec0;
+}
+.Bridge.light .instruments {
+  --aqua: #005472;
+  --instrument-ink: #052039;
+}

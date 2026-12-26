@@ -1,6 +1,6 @@
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
-import "./style.css";
+import "./globals.css";
 export const metadata = { title: "Rüdiger • EXCRIBE.DEV" };
 export default function Layout({ children }) {
   return (
@@ -9,4 +9,3 @@ export default function Layout({ children }) {
     </html>
   );
 }
-import "./bridge.css";

@@ -1,0 +1,116 @@
+@import "tailwindcss" source("./");
+@import "./tokens.css";
+@import "./style.css";
+@import "./bridge.css";
+
+@custom-variant compact (@media (max-width: 950px));
+@custom-variant tablet (@media (max-width: 850px));
+@custom-variant phone (@media (max-width: 680px));
+
+@layer base {
+  body {
+    line-height: normal;
+  }
+  button,
+  a {
+    @apply flex cursor-pointer items-center justify-center gap-2.5;
+    transition:
+      color 0.24s,
+      background-color 0.24s,
+      transform 0.24s;
+  }
+  button:hover,
+  a:hover {
+    @apply text-accent;
+    transform: translateY(-2px);
+  }
+  svg {
+    @apply size-[19px] flex-none;
+  }
+}
+
+@layer components {
+  .control {
+    @apply rounded-control border border-line bg-glass backdrop-blur-lg;
+  }
+  .action-primary {
+    @apply border-action-edge bg-action text-white shadow-action;
+  }
+  .action {
+    @apply h-[53px] px-[25px] font-semibold hover:bg-action-hover hover:text-white;
+    @apply tablet:px-4 phone:h-[46px] phone:px-3.5 phone:text-[14px];
+  }
+  .mode-switch {
+    @apply absolute left-1/2 flex -translate-x-1/2 items-center gap-0.5 p-1.5 tablet:top-[25px];
+  }
+  .mode-link {
+    @apply rounded-control px-5 py-3 text-[14px] font-[550] phone:gap-1.5 phone:px-3 phone:py-2.5 phone:text-[13px];
+  }
+  .mode-link:is([aria-current], :hover) {
+    @apply bg-selection text-ink inset-ring inset-ring-[#93b7ff35];
+  }
+  .mode-link svg {
+    @apply phone:w-4;
+  }
+  .mode-link[aria-current] svg {
+    @apply text-accent;
+  }
+  .Terminal .mode-switch {
+    @apply phone:fixed phone:top-auto phone:bottom-4 phone:bg-panel;
+  }
+  .Terminal .mode-link {
+    @apply tablet:px-2 tablet:py-2.5;
+  }
+  .Bridge .mode-switch {
+    @apply border-[#416285] bg-[#061322] tablet:top-0;
+  }
+  .Bridge .mode-link {
+    @apply tablet:gap-1.5 tablet:px-[11px] tablet:py-2.5 tablet:text-[12px];
+  }
+  .Bridge .mode-link:is([aria-current], :hover) {
+    @apply text-white;
+  }
+  .Bridge .mode-link svg {
+    @apply text-aqua;
+  }
+  .log p {
+    @apply my-2 text-[15px] leading-[1.6] text-muted tablet:text-[13px];
+  }
+  .entry {
+    @apply w-full justify-between border-t border-line py-5.5 text-left;
+  }
+  .reader h1 {
+    @apply text-[2em] font-bold;
+  }
+  .reader h2 {
+    @apply text-[1.5em] font-bold;
+  }
+  .reader h3 {
+    @apply my-2 text-[1.35em] font-bold;
+  }
+  .reader p {
+    @apply my-5 leading-[1.6] text-muted;
+  }
+  .reader pre {
+    @apply my-4 overflow-auto bg-surface p-4;
+  }
+  .reader ul {
+    @apply my-4 list-disc pl-10;
+  }
+  .reader ol {
+    @apply my-4 list-decimal pl-10;
+  }
+  .reader :is(p, li) a {
+    @apply inline text-accent;
+  }
+  .instrument {
+    @apply mt-[5%] flex h-[70%] items-center justify-center rounded-[10px] border-2 border-edge;
+    @apply text-[clamp(13px,1.15vw,19px)] compact:text-[11px] compact:tracking-[1px] tablet:hidden;
+  }
+  .instruments small {
+    @apply flex items-center gap-[9px] text-[clamp(10px,0.87vw,14px)] text-aqua;
+  }
+  .instrument small {
+    @apply compact:tracking-normal;
+  }
+}

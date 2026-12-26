@@ -1,9 +1,7 @@
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/jersey-10/latin-400.css";
-import "./style.css";
-import "./star-map.css";
-import "./combined.css";
+import "./globals.css";
 import Portfolio from "./portfolio";
 
 export const metadata = {

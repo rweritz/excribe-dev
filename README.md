@@ -24,6 +24,18 @@ The build prerenders the routes into `.next/`. Deploy from the repository root u
 
 Install Chromium once with `npx playwright install chromium`. Run `npm test` to launch a separate server on port 3100 and run the Playwright suite.
 
+## Styling
+
+Tailwind CSS v4 runs through PostCSS for development and production. Use utilities
+in JSX for layout, spacing, typography and responsive UI. Shared controls and
+Markdown typography live in the component layer of `app/globals.css`.
+
+Define shared values and theme overrides in `app/tokens.css`. The `@theme inline`
+mappings let utilities such as `text-accent` and `bg-panel` follow the active theme.
+Keep planet artwork in `app/style.css`, flight effects in `app/star-map.css` and
+the galaxy and orbital transitions in `app/combined.css`. Check the Universe,
+Star Map and reader in both themes and with reduced motion.
+
 ## Content
 
 - Markdown posts in `src/content/blog/` use frontmatter fields `title`, `slug`, `date` (quoted ISO date), `excerpt` and `tags`. A post's slug determines its public URL under `/blog/`.

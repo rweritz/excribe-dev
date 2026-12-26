@@ -73,8 +73,12 @@ function Sky({ active, select, base, section }) {
             </Link>
           );
         })}
-        <div className="orbit-controls" hidden={!!section}>
+        <div
+          className="pointer-events-auto absolute top-[114%] flex w-full items-center justify-center gap-4 font-mono text-[13px] whitespace-nowrap phone:top-[132%] phone:gap-2.5 short:top-[113%] short:gap-2 phone:short:top-[132%]"
+          hidden={!!section}
+        >
           <button
+            className="control size-9.5 flex-none hover:bg-action hover:text-white"
             aria-label="Previous planet"
             onClick={() => select((active + 2) % 3)}
           >
@@ -82,6 +86,7 @@ function Sky({ active, select, base, section }) {
           </button>
           <span aria-live="polite">0{active + 1} / 03</span>
           <button
+            className="control size-9.5 flex-none hover:bg-action hover:text-white"
             aria-label="Next planet"
             onClick={() => select((active + 1) % 3)}
           >
@@ -159,13 +164,17 @@ export default function Portfolio({ children }) {
 
   return (
     <main
-      className={
-        "Combined " +
-        (map ? "StarMap" : "Universe") +
-        (section ? " reading" : "") +
-        (light ? " light" : "") +
-        (paused ? " paused" : "")
-      }
+      className={[
+        "Combined relative isolate flex flex-col overflow-hidden bg-surface px-[5vw] text-ink",
+        map
+          ? "StarMap h-[max(100dvh,570px)] short:h-[max(100dvh,390px)] phone:short:h-[max(100dvh,475px)]"
+          : "Universe",
+        section ? "reading h-dvh" : "min-h-svh",
+        light && "light",
+        paused && "paused",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       onPointerMove={(e) => {
         if (!paused && path === "/") {
           e.currentTarget.style.setProperty(
@@ -185,21 +194,43 @@ export default function Portfolio({ children }) {
           <Portal light={light} />
         </>
       )}
-      <header>
-        <Link className="brand" href="/">
-          <Orbit />
-          excribe<span>.dev</span>
+      <header className="relative z-3 flex h-(--header) flex-none items-center justify-between gap-2.5 phone:flex-wrap phone:content-evenly phone:pt-2">
+        <Link
+          className={
+            map
+              ? "brand gap-0 font-pixel text-[36px] max-[851px]:text-[30px] narrow:text-[26px] short:text-[25px]"
+              : "brand gap-0 text-[23px] font-bold tracking-[-1px] phone:text-[21px]"
+          }
+          href="/"
+        >
+          <Orbit
+            className={
+              map
+                ? "mr-2.5 size-8 text-accent narrow:mr-1.5 narrow:w-6"
+                : "mr-2.5 size-8 text-accent"
+            }
+          />
+          excribe<span className="text-accent">.dev</span>
         </Link>
         <Navigation map={map} section={section} base={base} />
         <button
-          className="theme"
+          className={`control size-10.5 phone:size-[37px] ${map ? "rounded-md short:size-8.5" : ""}`}
           onClick={theme}
           aria-label={"Switch to " + (light ? "dark" : "light") + " mode"}
         >
           {light ? <Moon /> : <Sun />}
         </button>
       </header>
-      <div className="stage" key={map ? "map" : "universe"}>
+      <div
+        className={
+          map
+            ? "stage relative -mx-[5vw] flex-1"
+            : section
+              ? "stage absolute inset-y-0 right-0 left-(--rail) flex border-l border-line bg-surface/84 pt-(--header) backdrop-blur-[26px]"
+              : "stage grid flex-1 items-center"
+        }
+        key={map ? "map" : "universe"}
+      >
         {map && (
           <StarMap
             paused={paused}
@@ -212,7 +243,13 @@ export default function Portfolio({ children }) {
         )}
         {children}
       </div>
-      <footer>
+      <footer
+        className={`flex min-h-(--footer) items-center text-muted ${
+          section
+            ? "absolute bottom-0 left-0 w-(--rail) justify-evenly gap-2.5 phone:flex-col phone:justify-center phone:gap-0 phone:short:flex-row"
+            : "relative justify-between gap-2.5"
+        }`}
+      >
         <Sound />
         <button onClick={() => pause(!paused)}>
           {paused ? <Play /> : <Pause />}

@@ -21,7 +21,14 @@ test('Universe opens with a profile, three planets and opt-in sound', async ({
 
 test('theme persists across a reload', async ({ page }) => {
   await page.goto('/');
+  const main = page.getByRole('main');
+  const dark = await main.evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(main).not.toHaveCSS('background-color', dark);
+  const light = await main.evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.reload();
-  await expect(page.getByRole('main')).toHaveClass(/light/);
+  await expect(main).toHaveCSS('background-color', light);
+  await page.getByRole('navigation').getByText('Blog').click();
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible();
+  await expect(main).toHaveCSS('background-color', light);
 });

@@ -70,17 +70,25 @@ function CodeBlock({ children }) {
   }
 
   return (
-    <div className="snippet">
-      <div className="snippet-bar">
+    <div className="snippet my-5.5 rounded-xl border border-line bg-panel">
+      <div className="snippet-bar sticky top-(--reader-bar-height) flex items-center justify-between rounded-t-[11px] border-b border-line bg-code-bar py-[5px] pr-2 pl-4 font-mono text-[13px] text-muted">
         <span>
           {Object.hasOwn(labels, language) ? labels[language] : language}
         </span>
-        <button type="button" onClick={copy} aria-live="polite">
+        <button
+          className="gap-[7px] rounded-md p-[9px] text-[12px] hover:transform-none hover:bg-panel focus-visible:bg-panel [&>svg]:size-[15px]"
+          type="button"
+          onClick={copy}
+          aria-live="polite"
+        >
           {status === "Copied" ? <Check /> : <Copy />}
           {status}
         </button>
       </div>
-      <pre tabIndex={0}>
+      <pre
+        className="overflow-auto rounded-b-[11px] p-5 text-[13px] leading-[1.65] [tab-size:4] phone:p-3"
+        tabIndex={0}
+      >
         <code ref={code} className={className}>
           {highlighted}
         </code>

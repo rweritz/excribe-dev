@@ -108,26 +108,29 @@ export async function generateMetadata({ params }) {
 
 function Home() {
   return (
-    <section className="hero">
-      <div className="handle">
-        <img src="/about.jpg" alt="Rüdiger" />
+    <section className="pt-10.5 pb-12.5 pl-[4vw] compact:pl-0 phone:pt-[calc(var(--orbit)*2+57px)] phone:pb-3.5 phone:text-center short:py-4 phone:short:pt-[calc(var(--orbit)*2+57px)]">
+      <div className="handle phone:justify-center">
+        <img className="short:size-8" src="/about.jpg" alt="Rüdiger" />
         @rweritz
       </div>
-      <h1>
+      <h1 className="my-6 text-[clamp(72px,min(8.4vw,14vh),142px)] leading-[0.98] tracking-[-0.075em] tablet:text-[8.5vw] phone:my-3.5 phone:text-[clamp(48px,14vw,72px)] short:my-3 short:text-[12svh]">
         Hey, I’m
         <br />
-        <span>Rüdiger.</span>
+        <span className="hero-name">Rüdiger.</span>
       </h1>
-      <p>
+      <p className="text-[clamp(17px,1.35vw,22px)] leading-[1.6] text-muted compact:max-w-[44vw] tablet:text-[16px] phone:max-w-none phone:text-[15px] short:text-[15px]">
         A tech enthusiast exploring .NET, cloud, and AI.
         <br />I build things and share what I learn.
       </p>
-      <div className="actions">
-        <Link href="/blog">
+      <div className="mt-8.5 flex items-center gap-[15px] tablet:gap-2 phone:mt-5 phone:justify-center short:mt-3">
+        <Link
+          className="control action border-action-edge bg-action text-white shadow-action hover:bg-action-hover"
+          href="/blog"
+        >
           <BookOpen />
           Read blog
         </Link>
-        <Link href="/connect">
+        <Link className="control action" href="/connect">
           Connect
           <ArrowUpRight />
         </Link>
@@ -138,28 +141,45 @@ function Home() {
 
 function Blog({ posts, base }) {
   return posts.map(({ date, slug, title, excerpt, tags }) => (
-    <Link key={slug} href={base + "/blog/" + slug} className="entry">
+    <Link
+      key={slug}
+      href={base + "/blog/" + slug}
+      className="entry py-[clamp(22px,3.5svh,42px)]"
+    >
       <div>
         <small>
           <time dateTime={date}>{date}</time> &nbsp; / &nbsp; {tags.join(" · ")}
         </small>
-        <h2>{title}</h2>
-        <p>{excerpt}</p>
+        <h2 className="my-3">{title}</h2>
+        <p className="text-copy text-muted phone:text-[15px]">{excerpt}</p>
       </div>
-      <ArrowRight />
+      <ArrowRight className="phone:hidden" />
     </Link>
   ));
 }
 
 function Videos({ videos, base }) {
   return videos.map(([image, title, id]) => (
-    <Link key={id} href={base + "/videos/" + image} className="entry video">
-      <div className="thumbnail">
-        <img src={"/" + image + ".webp"} alt="" />
-        <Play fill="currentColor" />
+    <Link
+      key={id}
+      href={base + "/videos/" + image}
+      className="entry video py-[2.5svh] phone:flex-col phone:items-start phone:gap-3.5"
+    >
+      <div className="relative w-[28%] max-w-[235px] flex-none phone:w-full phone:max-w-none">
+        <img
+          className="aspect-video w-full rounded-[10px] object-cover"
+          src={"/" + image + ".webp"}
+          alt=""
+        />
+        <Play
+          className="absolute inset-0 m-auto size-10.5 rounded-full bg-[#080b21d6] p-3 text-white"
+          fill="currentColor"
+        />
       </div>
-      <h2>{title}</h2>
-      <ArrowRight />
+      <h2 className="flex-1 text-[clamp(19px,1.7vw,30px)] phone:text-[20px]">
+        {title}
+      </h2>
+      <ArrowRight className="phone:hidden" />
     </Link>
   ));
 }
@@ -168,13 +188,19 @@ function Player({ video: [, title, id] }) {
   return (
     <div className="player">
       <iframe
+        className="my-5 aspect-video w-full rounded-xl bg-black"
         title={title}
         src={"https://www.youtube-nocookie.com/embed/" + id}
         allow="encrypted-media; picture-in-picture; fullscreen"
         allowFullScreen
       />
-      <h1>{title}</h1>
-      <a href={"https://youtu.be/" + id}>
+      <h1 className="text-[clamp(22px,2.4vw,40px)] tracking-[-0.04em]">
+        {title}
+      </h1>
+      <a
+        className="mt-5 justify-start text-accent"
+        href={"https://youtu.be/" + id}
+      >
         Watch on YouTube <ArrowUpRight />
       </a>
     </div>
@@ -184,16 +210,22 @@ function Player({ video: [, title, id] }) {
 function Connect({ links }) {
   return (
     <>
-      <div className="handle">
+      <div className="handle mb-8.5">
         <img src="/about.jpg" alt="" />
         Rüdiger · @rweritz
       </div>
       {Object.entries(links).map(([name, url]) => (
-        <a key={name} href={"https://" + url} className="entry social">
-          <h2>
+        <a
+          key={name}
+          href={"https://" + url}
+          className="entry social py-[2.8svh]"
+        >
+          <h2 className="tablet:mr-auto">
             <Platform name={name} />
           </h2>
-          <span className="social-url">{url}</span>
+          <span className="ml-auto font-mono text-[14px] text-muted tablet:hidden">
+            {url}
+          </span>
           <ArrowUpRight />
         </a>
       ))}
@@ -216,12 +248,20 @@ export default async function Page({ params }) {
         ? "Star Map"
         : "Universe";
   return (
-    <section className="reader" tabIndex={-1} aria-label={section}>
-      <div className="reader-bar">
+    <section
+      className="reader w-full overflow-auto overscroll-contain px-[max(6vw,(100%-900px)/2)] pb-[8svh] outline-none [scrollbar-color:var(--line)_transparent] compact:px-[5vw] phone:px-[4.5vw]"
+      tabIndex={-1}
+      aria-label={section}
+    >
+      <div className="sticky top-0 z-1 flex h-(--reader-bar-height) items-center justify-between bg-surface/40 text-[15px] text-accent backdrop-blur-[20px] phone:text-[14px]">
         <Link href={back}>
           <ChevronLeft /> {label}
         </Link>
-        <Link href={base || "/"} aria-label="Close">
+        <Link
+          className="size-10 rounded-full border border-line phone:size-8.5"
+          href={base || "/"}
+          aria-label="Close"
+        >
           <X />
         </Link>
       </div>
@@ -237,7 +277,9 @@ export default async function Page({ params }) {
         <Player video={video} />
       ) : (
         <div className="index">
-          <h1>{title}</h1>
+          <h1 className="mt-[1.5svh] mb-[4svh] text-[clamp(58px,6vw,102px)] leading-[1.1] tracking-[-0.07em] capitalize phone:mt-2.5 phone:mb-6 phone:text-[44px]">
+            {title}
+          </h1>
           {section === "blog" && <Blog posts={posts} base={base} />}
           {section === "videos" && <Videos videos={videos} base={base} />}
           {section === "connect" && <Connect links={links} />}

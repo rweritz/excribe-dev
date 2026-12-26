@@ -5,21 +5,33 @@ export const starMap = "/star-map";
 
 export function Navigation({ map, section, base }) {
   return (
-    <nav aria-label="Portfolio">
-      <Link href="/" aria-current={!section && !map ? "page" : undefined}>
+    <nav
+      className="mr-8.5 ml-auto flex items-center gap-9 text-[15px] font-medium text-muted compact:mr-[1.5vw] compact:gap-[2.5vw] tablet:gap-[1.8vw] tablet:text-[14px] phone:order-3 phone:mx-0 phone:w-full phone:justify-between phone:gap-1 phone:text-[clamp(12px,3.4vw,15px)]"
+      aria-label="Portfolio"
+    >
+      <Link
+        className="nav-link"
+        href="/"
+        aria-current={!section && !map ? "page" : undefined}
+      >
         Home
       </Link>
       {["Blog", "Videos", "Connect"].map((name) => (
         <Link
           key={name}
+          className="nav-link"
           href={base + "/" + name.toLowerCase()}
           aria-current={section === name.toLowerCase() ? "page" : undefined}
         >
           {name}
         </Link>
       ))}
-      <Link href={map ? "/" : starMap} className="map-link">
-        <Map /> {map ? "Exit Star Map" : "Enter Star Map"}
+      <Link
+        href={map ? "/" : starMap}
+        className="nav-link gap-2 whitespace-nowrap text-accent phone:gap-1"
+      >
+        <Map className="phone:hidden" />{" "}
+        {map ? "Exit Star Map" : "Enter Star Map"}
       </Link>
     </nav>
   );

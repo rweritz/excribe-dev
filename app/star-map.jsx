@@ -228,15 +228,21 @@ export default function StarMap({ open, paused, children }) {
           <div className="fighter" />
         </div>
       </section>
-      <div className="flight-hints">
-        <span className="key-hint">
+      <div className="absolute inset-x-0 -bottom-3 flex items-center justify-center font-mono text-[13px] text-muted phone:bottom-0 short:bottom-0 short:text-[11px]">
+        <span className="mr-[21px] flex items-center border-r border-line pr-[21px] narrow:hidden">
           {"WASD".split("").map((key) => (
-            <kbd key={key}>{key}</kbd>
+            <kbd
+              className="mr-[3px] rounded-sm border border-b-[3px] border-line bg-glass px-1.5 py-0.5 text-ink last:mr-2.5"
+              key={key}
+            >
+              {key}
+            </kbd>
           ))}
           Fly ship
         </span>
-        <span>
-          <MousePointer2 /> Select a planet to travel
+        <span className="flex items-center">
+          <MousePointer2 className="mr-2.5 text-accent" /> Select a planet to
+          travel
         </span>
       </div>
     </>

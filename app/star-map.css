@@ -1,17 +1,7 @@
 .StarMap {
-  --blue: #70f4ff;
-  --line: #778fc669;
-  --glass: #090f29e6;
-  --pixel: "Jersey 10", monospace;
   --unit: min(13.5vw, 22svh, 225px);
-  height: max(100dvh, 570px);
-  padding: 0 4%;
-  background: #030620;
 }
 .StarMap.light {
-  --blue: #045a87;
-  --line: #546da6a8;
-  --glass: #f0f8ffed;
   background: linear-gradient(160deg, #f8faff, #afc8ff 60%, #e6deff);
 }
 .StarMap::before {
@@ -37,25 +27,8 @@
     scale: -1 1;
   }
 }
-.StarMap header {
-  height: clamp(68px, 10svh, 100px);
-  flex-wrap: nowrap;
-  padding: 0;
-  position: relative;
-}
-.StarMap .brand {
-  font: 36px var(--pixel);
-  letter-spacing: 0;
-}
 .StarMap .brand svg {
   filter: drop-shadow(0 0 8px #48d8ff6b);
-}
-.StarMap .theme { border-radius: 6px; }
-.StarMap .stage {
-  position: relative;
-  margin: 0 -4vw;
-  display: block;
-  animation: none;
 }
 .star-chart {
   position: absolute;
@@ -167,7 +140,7 @@
   padding: 6px 16px;
   background: #090c24f5;
   color: white;
-  font: 26px/1 var(--pixel);
+  font: 26px/1 var(--font-pixel);
   letter-spacing: 0.5px;
   border: 1px solid var(--color);
   border-radius: 4px;
@@ -238,10 +211,10 @@
   bottom: 105%;
   left: 50%;
   translate: -50%;
-  font: 21px var(--pixel);
+  font: 21px var(--font-pixel);
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--accent);
 }
 .pilot-marker::after {
   content: "";
@@ -273,56 +246,9 @@
 .asteroids i:nth-child(7) { right: 7%; top: 48%; scale: 1.15; rotate: 103deg; }
 .asteroids i:nth-child(8) { right: 11%; top: 54%; scale: 0.48; }
 .asteroids i:nth-child(9) { right: 5%; top: 41%; scale: 0.33; }
-.StarMap.paused .fighter::before,
-.StarMap.paused .fighter::after,
-.StarMap.paused .map-planet {
-  animation-play-state: paused;
-}
-.flight-hints,
-.flight-hints span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.flight-hints {
-  position: absolute;
-  inset: auto 0 0;
-  font: 13px "IBM Plex Mono", monospace;
-  color: var(--soft);
-}
-.key-hint {
-  padding-right: 21px;
-  margin-right: 21px;
-  border-right: 1px solid var(--line);
-}
-.key-hint kbd {
-  font: inherit;
-  color: var(--ink);
-  padding: 2px 6px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-bottom-width: 3px;
-  border-radius: 4px;
-  margin-right: 3px;
-}
-.key-hint kbd:last-child,
-.flight-hints svg {
-  margin-right: 10px;
-}
-.flight-hints svg {
-  color: var(--blue);
-}
 @media (max-width: 850px) {
   .StarMap {
     --unit: min(17vw, 19svh);
-  }
-  .StarMap .brand {
-    font-size: 30px;
-  }
-  .StarMap footer {
-    min-height: 120px;
-    align-items: flex-end;
-    padding-bottom: 18px;
   }
   .map-label {
     font-size: 22px;
@@ -333,16 +259,6 @@
 @media (max-width: 620px) {
   .StarMap {
     --unit: min(25vw, 14svh);
-  }
-  .StarMap header {
-    height: 62px;
-  }
-  .StarMap .brand {
-    font-size: 26px;
-  }
-  .StarMap .brand svg {
-    width: 24px;
-    margin-right: 6px;
   }
   .star-chart {
     bottom: 32px;
@@ -372,32 +288,10 @@
   .map-label svg {
     width: 15px;
   }
-  .flight-hints .key-hint {
-    display: none;
-  }
-  .StarMap footer {
-    min-height: 126px;
-  }
 }
 @media (max-height: 600px) {
   .StarMap {
     --unit: min(20vw, 16svh);
-    height: max(100dvh, 350px);
-  }
-  .StarMap header {
-    height: 48px;
-  }
-  .StarMap .brand {
-    font-size: 25px;
-  }
-  .StarMap .theme {
-    height: 34px;
-    width: 34px;
-  }
-  .StarMap footer {
-    min-height: 72px;
-    padding: 0;
-    align-items: center;
   }
   .star-chart {
     bottom: 30px;
@@ -407,31 +301,10 @@
     top: 122%;
     padding: 3px 8px;
   }
-  .flight-hints {
-    font-size: 11px;
-  }
   .destination.connect {
     top: 63%;
   }
   .pilot-marker {
     font-size: 16px;
-  }
-}
-@media (min-width: 620px) and (max-width: 790px) and (max-height: 600px) {
-  .StarMap footer > button {
-    font-size: 0;
-    gap: 0;
-    width: 40px;
-    height: 40px;
-  }
-}
-@media (max-width: 619px) and (max-height: 600px) {
-  .StarMap {
-    height: max(100dvh, 460px);
-  }
-  .StarMap footer {
-    min-height: 106px;
-    align-items: flex-end;
-    padding-bottom: 10px;
   }
 }

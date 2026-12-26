@@ -1,0 +1,310 @@
+.StarMap {
+  --unit: min(13.5vw, 22svh, 225px);
+}
+.StarMap.light {
+  background: linear-gradient(160deg, #f8faff, #afc8ff 60%, #e6deff);
+}
+.StarMap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #153b685c, transparent 70%),
+    url(/map-nebula.webp) center / 100% 100%;
+  pointer-events: none;
+}
+.StarMap.light::before {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+}
+@media (orientation: portrait) {
+  .StarMap::before {
+    inset: 50% auto auto 50%;
+    width: 100dvh;
+    height: 100vw;
+    translate: -50% -50%;
+    rotate: 90deg;
+    scale: -1 1;
+  }
+}
+.StarMap .brand svg {
+  filter: drop-shadow(0 0 8px #48d8ff6b);
+}
+.star-chart {
+  position: absolute;
+  inset: 0 0 42px;
+  width: min(100%, 205svh);
+  margin-inline: auto;
+  isolation: isolate;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: manipulation;
+}
+.star-chart::before {
+  content: "";
+  position: absolute;
+  inset: -10% -30%;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at center, #85edff91 0.8px, transparent 1.8px) center / 120px 60px,
+    linear-gradient(26.565deg, transparent 49.2%, #578cef36 50%, transparent 50.8%) center / 120px 60px,
+    linear-gradient(-26.565deg, transparent 49.2%, #578cef36 50%, transparent 50.8%) center / 120px 60px;
+  mask-image: radial-gradient(ellipse closest-side, #000 28%, transparent 98%);
+}
+.star-chart canvas {
+  animation: none;
+  filter: none;
+}
+.light .star-chart::before {
+  filter: brightness(0.55);
+}
+.light .star-chart canvas {
+  filter: brightness(0.58) saturate(1.7);
+}
+.destination {
+  width: var(--unit);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  position: absolute;
+  border-radius: 50%;
+  outline: none;
+  transition: none;
+}
+.destination:hover {
+  transform: none;
+}
+.destination.blog {
+  --color: #ce92ff;
+  --sprite: left top;
+  left: 22%;
+  top: 38%;
+  width: calc(1.09 * var(--unit));
+}
+.destination.videos {
+  --color: #ff9a54;
+  --sprite: right top;
+  left: 65%;
+  top: 18%;
+  width: calc(0.84 * var(--unit));
+}
+.destination.connect {
+  --color: #50edce;
+  --sprite: left bottom;
+  left: 75%;
+  top: 68%;
+}
+.map-planet,
+.asteroids i {
+  position: absolute;
+  background: url(/map-worlds.webp) var(--sprite) / 200% 200%;
+  image-rendering: pixelated;
+  aspect-ratio: 1;
+}
+.map-planet {
+  width: 120%;
+  top: 48%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color) 40%, transparent));
+  animation: hover-world 5s ease-in-out infinite alternate;
+  transition: scale 0.2s;
+}
+.light .map-planet {
+  filter: brightness(1.22) contrast(0.83) saturate(1.25) drop-shadow(0 8px 8px #2c347d66);
+}
+.blog .map-planet {
+  width: 136%;
+  background-size: 190% 190%;
+  border-radius: 0;
+  top: 50%;
+}
+.videos .map-planet {
+  animation-delay: -3s;
+  mask-image: radial-gradient(circle closest-side, #000 84%, transparent 92%);
+}
+.connect .map-planet {
+  animation-delay: -1s;
+}
+@keyframes hover-world {
+  from { transform: translateY(2%); }
+  to { transform: translateY(-2%); }
+}
+.map-label {
+  position: absolute;
+  top: calc(122% + 6px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px;
+  background: #090c24f5;
+  color: white;
+  font: 26px/1 var(--font-pixel);
+  letter-spacing: 0.5px;
+  border: 1px solid var(--color);
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #060924, inset 0 -3px 0 color-mix(in srgb, var(--color) 18%, transparent);
+  transition: 0.2s;
+}
+.map-label svg {
+  width: 17px;
+  color: var(--color);
+}
+.destination:is(:hover, :focus-visible, [data-target]) .map-planet {
+  scale: 1.08;
+}
+.destination:is(:hover, :focus-visible, [data-target]) .map-label {
+  color: #080a23;
+  background: var(--color);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color) 40%, transparent);
+}
+.destination:is(:hover, :focus-visible, [data-target]) svg {
+  color: inherit;
+}
+.starship {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--unit) * 0.58);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 10px #0e95ff99);
+}
+.fighter {
+  position: absolute;
+  inset: 0;
+  rotate: var(--heading, 0rad);
+  background: url(/map-fighter.webp) center / contain;
+  image-rendering: pixelated;
+}
+.fighter::before,
+.fighter::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: 70%;
+  width: 11%;
+  height: 37%;
+  transform-origin: 50% 0;
+  translate: -50%;
+  rotate: 45deg;
+  background: linear-gradient(white 6%, #88ffff 20%, #14eaff 40%, #2482ff88 80%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 80% 36%, 80% 68%, 60% 68%, 60% 100%, 35% 100%, 35% 80%, 15% 80%, 15% 49%, 0 49%);
+  animation: thrust 0.2s steps(3) infinite alternate;
+}
+.fighter::after {
+  left: 46%;
+  top: 80%;
+  animation-delay: -0.15s;
+}
+.flying .fighter::before,
+.flying .fighter::after {
+  height: 85%;
+}
+@keyframes thrust {
+  to { scale: 0.85 1.3; }
+}
+.pilot-marker {
+  position: absolute;
+  bottom: 105%;
+  left: 50%;
+  translate: -50%;
+  font: 21px var(--font-pixel);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pilot-marker::after {
+  content: "";
+  display: block;
+  margin: 3px auto;
+  width: 14px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 25%, 80% 25%, 80% 55%, 65% 55%, 65% 80%, 50% 100%, 35% 80%, 35% 55%, 20% 55%, 20% 25%, 0 25%);
+}
+.launched .pilot-marker {
+  visibility: hidden;
+}
+.asteroids {
+  pointer-events: none;
+  --sprite: right bottom;
+}
+.asteroids i {
+  width: calc(var(--unit) * 0.3);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 15px #8c77ff55);
+}
+.asteroids i:nth-child(1) { left: 40%; top: 8%; rotate: -42deg; }
+.asteroids i:nth-child(2) { left: 36%; top: 14%; scale: 0.46; }
+.asteroids i:nth-child(3) { left: 43%; top: 5%; scale: 0.26; }
+.asteroids i:nth-child(4) { left: 12%; top: 81%; scale: 1.55; rotate: -80deg; }
+.asteroids i:nth-child(5) { left: 18%; top: 78%; scale: 0.59; }
+.asteroids i:nth-child(6) { left: 8%; top: 90%; scale: 0.42; }
+.asteroids i:nth-child(7) { right: 7%; top: 48%; scale: 1.15; rotate: 103deg; }
+.asteroids i:nth-child(8) { right: 11%; top: 54%; scale: 0.48; }
+.asteroids i:nth-child(9) { right: 5%; top: 41%; scale: 0.33; }
+@media (max-width: 850px) {
+  .StarMap {
+    --unit: min(17vw, 19svh);
+  }
+  .map-label {
+    font-size: 22px;
+    gap: 6px;
+    padding: 5px 12px;
+  }
+}
+@media (max-width: 620px) {
+  .StarMap {
+    --unit: min(25vw, 14svh);
+  }
+  .star-chart {
+    bottom: 32px;
+  }
+  .destination.blog {
+    top: 26%;
+    left: 24%;
+  }
+  .destination.videos {
+    top: 13%;
+    left: 76%;
+  }
+  .destination.connect {
+    top: 73%;
+    left: 68%;
+  }
+  .pilot-marker {
+    font-size: 17px;
+  }
+  .asteroids i:nth-child(-n + 3) {
+    display: none;
+  }
+  .map-label {
+    font-size: 21px;
+    padding: 4px 10px;
+  }
+  .map-label svg {
+    width: 15px;
+  }
+}
+@media (max-height: 600px) {
+  .StarMap {
+    --unit: min(20vw, 16svh);
+  }
+  .star-chart {
+    bottom: 30px;
+  }
+  .map-label {
+    font-size: 19px;
+    top: 122%;
+    padding: 3px 8px;
+  }
+  .destination.connect {
+    top: 63%;
+  }
+  .pilot-marker {
+    font-size: 16px;
+  }
+}

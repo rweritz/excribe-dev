@@ -1,37 +1,28 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Navigation', () => {
-  test('header nav links are visible and functional', async ({ page }) => {
-    await page.goto('/');
+test('planet navigation stays available in the reader', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Open blog' }).click();
+  await expect(page).toHaveURL('/blog');
+  await page.getByRole('link', { name: 'Open videos' }).click();
+  await expect(page).toHaveURL('/videos');
+  await page.getByRole('navigation').getByText('Connect').click();
+  await expect(page).toHaveURL('/connect');
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL('/');
+});
 
-    const nav = page.locator('nav');
-    await expect(nav).toBeVisible();
-
-    await expect(nav.locator('img[alt*="Logo"]')).toBeVisible();
-
-    // Target desktop nav links (hidden md:flex container)
-    const desktopNav = nav.locator('.hidden.md\\:flex');
-    const blogLink = desktopNav.locator('a:has-text("Blog")');
-    const videosLink = desktopNav.locator('a:has-text("Videos")');
-
-    await blogLink.click();
-    await expect(page).toHaveURL(/\/blog/);
-
-    await videosLink.click();
-    await expect(page).toHaveURL(/\/videos/);
-  });
-
-  test('navigation between all main pages works', async ({ page }) => {
-    await page.goto('/');
-    await expect(page).toHaveURL('/');
-
-    await page.goto('/blog');
-    await expect(page).toHaveURL('/blog');
-
-    await page.goto('/videos');
-    await expect(page).toHaveURL('/videos');
-
-    await page.goto('/contact');
-    await expect(page).toHaveURL('/contact');
-  });
+test('enter and exit Star Map via galaxy or header', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.portal').click();
+  await expect(page).toHaveURL('/star-map');
+  await page.locator('.portal').click();
+  await expect(page).toHaveURL('/');
+  await page.getByRole('navigation').getByText('Enter Star Map').click();
+  await page.getByRole('button', { name: 'Fly to Blog' }).click();
+  await expect(page).toHaveURL('/star-map/blog');
+  await page.getByRole('link', { name: 'Close', exact: true }).click();
+  await expect(page).toHaveURL('/star-map');
+  await page.getByRole('navigation').getByText('Exit Star Map').click();
+  await expect(page).toHaveURL('/');
 });

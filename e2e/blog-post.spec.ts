@@ -1,65 +1,43 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Blog post: MCP Server with .NET', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/blog/mcp-server-dotnet');
-  });
-
-  test('displays post title', async ({ page }) => {
-    await expect(page.locator('article header h1')).toContainText('MCP Server with .NET');
-  });
-
-  test('displays post date', async ({ page }) => {
+for (const [slug, language] of [
+  ['mcp-server-dotnet', 'csharp'],
+  ['certificate-wsl-windows-trust', 'ini'],
+]) {
+  test('prerenders ' + slug + ' and highlights code', async ({ page }) => {
+    const response = await page.goto('/blog/' + slug);
+    expect(await response!.text()).toContain('<article>');
+    await expect(page.locator('article h1')).toBeVisible();
     await expect(page.locator('article time')).toBeVisible();
+    await expect(page.locator('article p').first()).not.toBeEmpty();
+    await expect(
+      page.locator('code.language-' + language + ' .token').first(),
+    ).toBeVisible();
   });
+}
 
-  test('displays tag badges', async ({ page }) => {
-    const tagContainer = page.locator('article header .flex.space-x-2');
-    await expect(tagContainer.getByText('MCP', { exact: true })).toBeVisible();
-    await expect(tagContainer.getByText('.Net', { exact: true })).toBeVisible();
+test('copy uses plain text with indentation', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text: string) =>
+          sessionStorage.setItem('copied', text),
+      },
+    });
   });
-
-  test('renders markdown content', async ({ page }) => {
-    const prose = page.locator('.prose');
-    await expect(prose).toBeVisible();
-    await expect(prose.locator('p').first()).toBeVisible();
-  });
-
-  test('code blocks have syntax highlighting', async ({ page }) => {
-    const codeBlock = page.locator('pre code').first();
-    await expect(codeBlock).toBeVisible();
-    const tokens = codeBlock.locator('.token');
-    await expect(tokens.first()).toBeVisible();
-  });
-
-  test('blog post content is left-aligned', async ({ page }) => {
-    const article = page.locator('article');
-    await expect(article).toHaveClass(/text-left/);
-  });
+  await page.goto('/blog/mcp-server-dotnet');
+  const block = page
+    .locator('.snippet')
+    .filter({ has: page.locator('.language-csharp') })
+    .first();
+  await block.getByRole('button', { name: 'Copy' }).click();
+  await expect(block.getByRole('button')).toHaveText('Copied');
+  expect(await page.evaluate(() => sessionStorage.getItem('copied'))).toBe(
+    await block.locator('code').textContent(),
+  );
 });
 
-test.describe('Blog post: Certificate WSL Windows Trust', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/blog/certificate-wsl-windows-trust');
-  });
-
-  test('displays post title', async ({ page }) => {
-    await expect(page.locator('article header h1')).toContainText(
-      'Use the same Dev Certs for Windows and WSL Ubuntu'
-    );
-  });
-
-  test('renders markdown content with code blocks', async ({ page }) => {
-    const prose = page.locator('.prose');
-    await expect(prose).toBeVisible();
-    await expect(prose.locator('p').first()).toBeVisible();
-  });
-});
-
-test.describe('Blog post: non-existent slug', () => {
-  test('does not render a blog article for invalid slug', async ({ page }) => {
-    await page.goto('/blog/does-not-exist');
-    // Invalid slugs should not render a blog article
-    await expect(page.locator('article header h1')).not.toBeVisible({ timeout: 5_000 });
-  });
+test('unknown posts return a 404', async ({ request }) => {
+  const response = await request.get('/blog/does-not-exist');
+  expect(response.status()).toBe(404);
 });

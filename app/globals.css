@@ -1,0 +1,145 @@
+@import "tailwindcss" source("./");
+@import "./tokens.css";
+@import "./style.css";
+@import "./star-map.css";
+@import "./combined.css";
+
+@custom-variant compact (@media (max-width: 1150px));
+@custom-variant tablet (@media (max-width: 900px));
+@custom-variant phone (@media (max-width: 720px));
+@custom-variant narrow (@media (max-width: 620px));
+@custom-variant short (@media (max-height: 600px));
+
+@layer base {
+  body {
+    line-height: normal;
+  }
+  button,
+  a {
+    @apply flex cursor-pointer items-center justify-center gap-2.5;
+    transition:
+      color 0.24s,
+      background-color 0.24s,
+      transform 0.24s;
+  }
+  button:hover,
+  a:hover {
+    @apply text-accent;
+    transform: translateY(-2px);
+  }
+  svg {
+    @apply size-[19px] flex-none;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .control {
+    @apply rounded-full border border-line bg-glass backdrop-blur-lg;
+  }
+  .action {
+    @apply h-[53px] px-[25px] font-semibold hover:bg-action-hover hover:text-white;
+    @apply compact:px-4 tablet:px-3 tablet:text-[14px] phone:h-[45px] phone:gap-1.5 short:h-10.5;
+  }
+  .nav-link {
+    @apply relative aria-[current]:text-ink phone:min-h-8;
+  }
+  .nav-link[aria-current]::after {
+    @apply absolute -bottom-2.5 size-[5px] rounded-full bg-accent content-[''] phone:bottom-0;
+  }
+  footer button {
+    @apply font-mono text-[12px];
+  }
+  .reading footer button {
+    @apply compact:gap-1 compact:text-[11px] tablet:size-10 tablet:gap-0 tablet:text-[0px];
+  }
+  @media (min-width: 620px) and (max-width: 790px) and (max-height: 600px) {
+    .StarMap footer button {
+      @apply size-10 gap-0 text-[0px];
+    }
+  }
+
+  .handle {
+    @apply flex items-center gap-3.5 font-mono text-[15px] text-accent phone:text-[13px];
+  }
+  .handle img {
+    @apply size-10.5 rounded-full border-2 border-[#93bcff] phone:size-8;
+  }
+  .entry {
+    @apply justify-between gap-[4%] border-t border-line last:border-b phone:gap-2;
+  }
+  .entry > svg {
+    @apply size-6 text-accent phone:size-4.5;
+  }
+  .entry h2 {
+    @apply text-[clamp(22px,2vw,34px)] leading-[1.2] tracking-[-0.04em] phone:text-[20px];
+  }
+  .reader small {
+    @apply font-mono text-[13px] text-accent phone:text-[11px];
+  }
+
+  /* Markdown elements come from the post renderer. */
+  .reader article {
+    @apply py-4.5 wrap-anywhere;
+  }
+  .reader article h1 {
+    @apply mt-4.5 mb-8 text-[clamp(32px,3.6vw,56px)] leading-[1.1] tracking-[-0.05em] phone:text-[28px];
+  }
+  .reader article h2 {
+    @apply mt-10 mb-3.5 text-[24px] phone:text-[22px];
+  }
+  .reader article h3 {
+    @apply my-2 text-[1.35em];
+  }
+  .reader article p {
+    @apply my-5;
+  }
+  .reader article :is(p, li) {
+    @apply text-copy text-muted;
+  }
+  .reader article a {
+    @apply inline text-accent;
+  }
+  .reader article ul {
+    @apply my-4 list-disc pl-10;
+  }
+  .reader article ol {
+    @apply my-4 list-decimal pl-10;
+  }
+  .reader article code {
+    @apply font-mono text-[0.9em] phone:text-[13px];
+  }
+  .reader article :not(pre) > code {
+    @apply rounded-sm bg-glass px-1 py-px text-accent;
+  }
+}
+
+.snippet .token.comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.snippet .token:is(.keyword, .operator, .atrule) {
+  color: var(--keyword);
+}
+.snippet .token:is(.string, .char, .value) {
+  color: var(--string);
+}
+.snippet
+  .token:is(
+    .function,
+    .property,
+    .class-name,
+    .builtin,
+    .section,
+    .datatype,
+    .command
+  ) {
+  color: var(--function);
+}
+.snippet .token:is(.boolean, .number, .constant, .variable, .parameter) {
+  color: var(--value);
+}

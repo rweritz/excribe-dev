@@ -1,0 +1,107 @@
+@theme {
+  --font-sans: "Space Grotesk Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-pixel: "Jersey 10", monospace;
+  --color-action: #3869ed;
+  --color-action-hover: #5887ff;
+  --color-action-edge: #789aff;
+  --shadow-action: 0 6px 26px #3266f538;
+  --text-copy: clamp(16px, 1.25vw, 20px);
+  --text-copy--line-height: 1.7;
+}
+
+/* Resolve these variables where the utility is used, inside the active theme. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-glass: var(--glass);
+  --color-linkedin: var(--linkedin);
+  --color-youtube: var(--youtube);
+  --color-code-bar: color-mix(in srgb, var(--panel), var(--accent) 8%);
+}
+
+:root {
+  --surface: #030612;
+  --panel: #0d1426;
+  --ink: #f8faff;
+  --accent: #8ebeff;
+  --line: #b6caff38;
+  --muted: #bac6df;
+  --glass: #0e172c99;
+  --comment: #9aaec9;
+  --keyword: #d6afff;
+  --string: #8be4c8;
+  --function: #91c6ff;
+  --value: #ffbf8f;
+  --linkedin: #43a6ff;
+  --youtube: #ff4040;
+  --title-gradient: linear-gradient(110deg, #83d4ff, #719bff 54%, #b094ff);
+}
+.light {
+  --surface: #e6efff;
+  --panel: #fff;
+  --ink: #101d39;
+  --accent: #2754bb;
+  --line: #344f8a40;
+  --muted: #394967;
+  --glass: #ffffff99;
+  --comment: #536580;
+  --keyword: #7938b3;
+  --string: #006955;
+  --function: #1556aa;
+  --value: #a64009;
+  --linkedin: #0a66c2;
+  --youtube: #e00000;
+  --title-gradient: linear-gradient(110deg, #1661b0, #6852cc);
+}
+.StarMap {
+  --surface: #030620;
+  --accent: #70f4ff;
+  --line: #778fc669;
+  --glass: #090f29e6;
+}
+.StarMap.light {
+  --accent: #045a87;
+  --line: #546da6a8;
+  --glass: #f0f8ffed;
+}
+
+/* The navigation and orbital artwork share the same viewport measurements. */
+.Combined {
+  --header: clamp(76px, 11svh, 104px);
+  --rail: clamp(235px, 28vw, 460px);
+  --footer: 76px;
+  --reader-bar-height: 68px;
+}
+@media (max-width: 900px) {
+  .Combined {
+    --rail: 210px;
+  }
+}
+@media (max-width: 720px) {
+  .Combined {
+    --rail: clamp(72px, 21vw, 104px);
+    --header: 104px;
+    --footer: 58px;
+    --orbit: min(33vw, 140px);
+    --reader-bar-height: 50px;
+  }
+  .reading {
+    --footer: 96px;
+  }
+}
+@media (max-height: 600px) {
+  .Combined {
+    --header: 60px;
+    --footer: 50px;
+  }
+}
+@media (max-width: 720px) and (max-height: 600px) {
+  .Combined {
+    --header: 92px;
+  }
+}

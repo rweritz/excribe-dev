@@ -1,0 +1,259 @@
+/* Planet positions, galaxy portals and transitions between views. */
+.Combined:not(.reading) .scene {
+  width: min(30vw, 46svh);
+  height: min(30vw, 46svh);
+}
+.Combined:not(.reading) .world {
+  inset: 0 auto auto 0;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.Combined .world {
+  transition-property: translate, scale, width, top, left;
+  transition-duration: 0.6s;
+  transition-timing-function: ease-out;
+}
+
+
+/* Spiral galaxy shared by both views. */
+.portal {
+  --color: #cf9aff;
+  position: absolute;
+  z-index: 2;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.Universe .portal {
+  width: clamp(74px, min(8vw, 12svh), 145px);
+  left: 47%;
+  top: 80%;
+  transition: left 0.65s, top 0.65s, width 0.65s;
+}
+.portal:hover {
+  transform: none;
+}
+.galaxy {
+  position: absolute;
+  inset: -65%;
+  rotate: -22deg;
+  transform: scaleY(0.61);
+  transition: scale 0.35s;
+  background: radial-gradient(closest-side, #fff 2%, #ffcd9b 5%, #e285ff99 14%, #814bff45 40%, transparent 95%);
+}
+.portal .galaxy canvas {
+  animation: swirl 72s linear infinite;
+  filter: drop-shadow(0 0 3px #8e75ff);
+}
+.light .galaxy {
+  background: radial-gradient(closest-side, #ffd8ac 5%, #c795ff88 20%, #718fff33 48%, transparent 90%);
+}
+.light .portal .galaxy canvas {
+  filter: drop-shadow(0 2px 2px #4431ae80);
+}
+.light .galaxy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, white 2%, #fff4bc 6%, transparent 20%);
+}
+@keyframes swirl { to { rotate: 1turn; } }
+.portal:is(:hover, :focus-visible, [data-target]) .galaxy {
+  scale: 1.12;
+}
+.reading .galaxy { inset: -50%; }
+.paused .galaxy canvas { animation-play-state: paused; }
+@media (max-width: 720px) {
+  .Universe .galaxy { inset: -43%; }
+}
+.portal-label {
+  position: absolute;
+  top: 104%;
+  padding: 9px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  transition: background 0.24s, color 0.24s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.portal-label svg { width: 16px; }
+.portal:is(:hover, :focus-visible) .portal-label {
+  background: var(--color-action);
+  color: white;
+}
+
+.Combined.StarMap:not(.paused) .star-chart {
+  animation: chart-arrival 0.48s ease-out;
+}
+@keyframes chart-arrival {
+  from { opacity: 0; scale: 0.85; }
+}
+.Combined.StarMap .portal {
+  white-space: nowrap;
+  left: 31%;
+  top: 74%;
+  width: calc(0.68 * var(--unit));
+}
+.Combined .asteroids i:nth-child(n + 4):nth-child(-n + 6) {
+  opacity: 0.5;
+}
+/* The same three links move from the carousel into a fixed left orbit. */
+.reading .scene {
+  left: 0;
+  top: var(--header);
+  width: var(--rail);
+  height: calc(100% - var(--header) - var(--footer));
+  transform: none;
+}
+.reading .scene::before {
+  content: "";
+  position: absolute;
+  inset: 0 60% 0 -90%;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  mask-image: linear-gradient(transparent, black 20% 80%, transparent);
+}
+.reading .world {
+  inset: auto;
+  left: 32%;
+  width: min(7vw, 12svh, 126px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 1;
+  opacity: 0.78;
+}
+.reading .world.blog { top: 14%; left: 21%; }
+.reading .world.videos { top: 38%; left: 38%; }
+.reading .world.connect { top: 62%; left: 38%; }
+.reading .world[aria-current],
+.reading .world:hover {
+  opacity: 1;
+}
+.reading .world .float {
+  transition: scale 0.35s;
+}
+.reading .world[aria-current] .float {
+  scale: 1.3;
+}
+.reading .world span,
+.reading .portal-label {
+  scale: 1;
+  top: 50%;
+  left: 127%;
+  translate: 0 -50%;
+  font-size: clamp(14px, 1.15vw, 18px);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 10px 15px;
+  border-radius: 24px;
+  white-space: nowrap;
+}
+.reading .world[aria-current] span {
+  color: white;
+  background: #345ee4;
+  border-color: #9dc5ff;
+  box-shadow: 0 0 26px #4976ff66;
+}
+.reading .portal {
+  left: calc(var(--rail) * 0.21);
+  top: calc(var(--header) + (100% - var(--header) - var(--footer)) * 0.86);
+  width: min(7vw, 12svh, 126px);
+}
+.reading .portal-label { left: 150%; }
+.Universe:not(.reading) .stage { animation: enter 0.6s 0.23s both; }
+.reading .stage { animation: reveal-reader 0.36s 0.22s both; }
+@keyframes reveal-reader {
+  from { opacity: 0; translate: 6vw 0; }
+}
+.reader .index, .reader article {
+  animation: enter 0.45s both;
+}
+@media (max-width: 1150px) {
+  .Universe:not(.reading) .portal { top: 84%; left: 50%; }
+  .reading .world span, .reading .portal-label { padding: 8px 11px; gap: 5px; }
+  .reading .world span svg, .reading .portal-label svg { width: 15px; }
+}
+@media (max-width: 900px) {
+  .Combined .world span { padding: 8px 12px; font-size: 14px; gap: 4px; }
+}
+@media (max-width: 720px) {
+  .Combined.Universe:not(.reading) .scene {
+    width: min(41vw, 178px);
+    height: min(41vw, 178px);
+    left: 50%;
+    top: calc(var(--header) + var(--orbit));
+    transform: translate(-50%, -50%);
+  }
+  .Combined .slot1 { translate: -76% -49%; }
+  .Combined .slot2 { translate: 75% 35%; }
+  .Combined .world span { font-size: 13px; padding: 6px 10px; }
+  .Combined.Universe:not(.reading) .portal {
+    left: max(16%, 50% - 140px);
+    top: calc(var(--header) + var(--orbit) * 1.55);
+    width: min(13.5vw, 62px);
+  }
+  .portal-label { font-size: clamp(11px, 3.3vw, 12px); padding: 6px 8px; gap: 3px; }
+  .portal-label svg { display: none; }
+  .reading .portal .portal-label { white-space: normal; text-align: center; width: calc(var(--rail) - 6px); border-radius: 12px; }
+  .Combined.StarMap .portal .map-label { padding-inline: 6px; font-size: 18px; }
+  .Combined.StarMap .portal .map-label svg { display: none; }
+  .Combined.StarMap .portal { left: 23%; top: 69%; }
+  .Combined.StarMap .connect { left: 74%; }
+  .Combined .asteroids i:nth-child(n + 4):nth-child(-n + 6) { display: none; }
+  .reading .scene::before {
+    inset: 0 50% 0 auto;
+    border-radius: 0;
+    border-width: 0 1px 0 0;
+  }
+  .reading .world, .reading .portal {
+    width: min(11vw, 9svh, 60px);
+  }
+  .reading .world:is(.blog, .videos, .connect) {
+    left: 50%;
+    translate: -50% -65%;
+  }
+  .reading .portal { left: calc(var(--rail) / 2); }
+  .reading .world span, .reading .portal-label {
+    font-size: 12px;
+    left: 50%;
+    top: 113%;
+    translate: -50% 0;
+    padding: 4px 6px;
+    background: var(--panel);
+  }
+  .reading .world span svg, .reading .portal-label svg { display: none; }
+  .reading .world[aria-current] span { background: #345ee4; }
+}
+@media (max-height: 600px) {
+  .Combined.StarMap .portal { top: 66%; }
+  .Combined.StarMap .blog { top: 28%; }
+  .Universe:not(.reading) .portal { width: 12svh; top: 77%; }
+  .Combined .world span { padding: 5px 10px; font-size: 13px; }
+  .reading .world .float { animation: none; }
+  .reading .world span, .reading .portal-label { font-size: 12px; }
+}
+@media (max-width: 720px) and (max-height: 600px) {
+  .reading .world span, .reading .portal-label { padding: 2px 6px; }
+}
+.Combined.paused *,
+.Combined.paused *::before,
+.Combined.paused *::after {
+  animation-play-state: paused;
+  transition: none;
+}
+.Combined.paused :is(.stage, .index, article) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
